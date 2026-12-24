@@ -107,7 +107,7 @@ const initial=[
 ['s2','بر الوالدين','step','daily','good',3],
 ['s4a','الاستغفار 100 مرة','step','daily','good',3],
 {id:'s4b',name:'الباقيات الصالحات',page:'step',freq:'daily',kind:'good',credits:4,children:[['subhan','سبحان الله'],['hamd','الحمد لله'],['tahlil','لا إله إلا الله'],['takbir','الله أكبر']].map(([id,name])=>({id,name}))},
-['s4c','الصلاة على النبي ﷺ 100 مرة','step','daily','good',6]
+['s4c','الصلاة على النبي ﷺ 100 مرة','step','daily','good',3]
 ].map(x=>Array.isArray(x)?({id:x[0],name:x[1],page:x[2],freq:x[3],kind:x[4],credits:x[5],prayer:x[6]||null}):x);
 initial.forEach(t=>{t.page=t.kind==='avoid'?'step':'zaka'});
 let state=JSON.parse(localStorage.getItem('zakaIndependentData')||'null')||{tasks:initial,checks:{},theme:'light',schemaVersion:3};
@@ -351,7 +351,7 @@ function weekTarget(d){return 100}
 function weeksIn(start,end,t){let out=[],first=weekStart(new Date((t?.start||state.weeklyStart)+'T00:00:00'));for(let d=weekStart(start);d<=end&&d<=new Date();d.setDate(d.getDate()+7)){if(d<first)continue;let anchor=new Date(d);anchor.setDate(anchor.getDate()+6);if(anchor<start||anchor>end)continue;out.push(new Date(d))}return out}
 function weeklyScore(t,d){let v=Number(state.weekly[t.id+'_'+iso(d)]||0);return Math.min(1,v/(t.id==='wkSalat'?weekTarget(d):(t.repeat||1)))}
 function setWeek(id,v){state.weekly[id+'_'+iso(weekStart(selectedDate))]=Math.max(0,Number(v)||0);save();render()}
-function weeklyPanel(p){let ts=pageTasks(p).filter(t=>t.freq==='weekly');if(!ts.length)return '';let d=weekStart(selectedDate),end=new Date(d);end.setDate(end.getDate()+6);return `<div class="card" style="margin-top:16px"><h3>المهام الأسبوعية 🌿</h3><p class="muted">من ${iso(d)} إلى ${iso(end)} · السبت إلى الجمعة</p>${ts.map(t=>{let v=state.weekly[t.id+'_'+iso(d)]||0;return `<div class="task"><div class="taskname">${esc(t.name)}<small>${t.credits} Credits · ${Math.round(weeklyScore(t,d)*100)}%</small>${t.id==='wkSalat'?`<div class="toolbar"><input type="number" min="0" max="100" value="${Math.min(100,v)}" onchange="setWeek('${t.id}',Math.min(100,Number(this.value)))" aria-label="عدد المرات"><span>من ${weekTarget(d)} مرة</span><button class="btn soft" onclick="setWeek('${t.id}',${100})">+100</button></div>`:(t.repeat||1)>1?`<div class="toolbar"><input type="number" min="0" max="${t.repeat}" step="${t.kind==='avoid'?'0.5':'1'}" value="${v}" onchange="setWeek('${t.id}',Math.min(${t.repeat},Number(this.value)))"><span>من ${t.repeat} مرة</span></div>`:t.kind==='avoid'?`<div class="rating-options">${ratingOptions.map(([id,label,score])=>`<button class="rating ${id} ${v===score?'selected':''}" onclick="setWeek('${t.id}',${score})">${label} · ${score*100}%</button>`).join('')}</div>`:`<label><input type="checkbox" ${v?'checked':''} onchange="setWeek('${t.id}',this.checked?1:0)"> تم الإنجاز</label>`}</div></div>`}).join('')}</div>`}
+function weeklyPanel(p){let ts=pageTasks(p).filter(t=>t.freq==='weekly');if(!ts.length)return '';let d=weekStart(selectedDate),end=new Date(d);end.setDate(end.getDate()+6);return `<div class="card" style="margin-top:16px"><h3>المهام الأسبوعية 🌿</h3><p class="muted">من ${iso(d)} إلى ${iso(end)} · السبت إلى الجمعة</p>${ts.map(t=>{let v=state.weekly[t.id+'_'+iso(d)]||0;return `<div class="task"><div class="taskname">${esc(t.name)}<small>${t.credits} Credits · ${Math.round(weeklyScore(t,d)*100)}%</small>${t.id==='wkSalat'?`<small>100 مرة إضافية يوم الجمعة، بخلاف الورد اليومي (100 يومي + 100 أسبوعي = 200 مرة).</small><label><input type="checkbox" ${v>=100?'checked':''} onchange="setWeek('${t.id}',this.checked?100:0)"> تم الإنجاز</label>`:(t.repeat||1)>1?`<div class="toolbar"><input type="number" min="0" max="${t.repeat}" step="${t.kind==='avoid'?'0.5':'1'}" value="${v}" onchange="setWeek('${t.id}',Math.min(${t.repeat},Number(this.value)))"><span>من ${t.repeat} مرة</span></div>`:t.kind==='avoid'?`<div class="rating-options">${ratingOptions.map(([id,label,score])=>`<button class="rating ${id} ${v===score?'selected':''}" onclick="setWeek('${t.id}',${score})">${label} · ${score*100}%</button>`).join('')}</div>`:`<label><input type="checkbox" ${v?'checked':''} onchange="setWeek('${t.id}',this.checked?1:0)"> تم الإنجاز</label>`}</div></div>`}).join('')}</div>`}
 const birrOptions=['مساعدة في أعمال المنزل','جبر خاطر','صبر على أذى وكظم الغيظ','أخرى'];
 function birrRow(t){let k=key('s2',year,month,selectedDay),v=state.birr[k]||{items:[],other:''};return `<div class="task"><div class="taskname">بر الوالدين 🤍<small>اختاري صورة أو أكثر من البر · ${t.credits} Credits</small><div class="toolbar"><select id="birrSelect"><option value="">اختاري نوع البر</option>${birrOptions.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><button class="btn soft" onclick="addBirr()">إضافة</button></div>${v.items.map(i=>`<div class="note">${birrOptions[i]} <button class="btn" onclick="removeBirr(${i})">×</button></div>`).join('')}${v.items.includes(3)?`<textarea id="birrOther" placeholder="اكتبي نوع البر" onchange="saveBirrOther(this.value)">${esc(v.other)}</textarea>`:''}<small>${state.checks[k]?'100%':'لم تُقيّم'}</small><button class="btn" onclick="clearBirr()">إلغاء التقييم</button></div></div>`}
 function birrEdit(fn){let k=key('s2',year,month,selectedDay),v=state.birr[k]||{items:[],other:''};fn(v);state.birr[k]=v;state.checks[k]=v.items.some(i=>i!==3)||v.items.includes(3)&&!!v.other.trim();save();render()}
@@ -410,6 +410,7 @@ if(!state.zaad.welcome){page='dashboard';state.zaad.welcome=true;save();}
 render();
 </script>
 <script>
+let rawTaskPeriodPct=taskPeriodPct;
 // ZAAD V11: requested worship and self-discipline assessment refinements.
 (function(){
   // Remove the 50% "بحاول" choice from all current self-discipline controls.
@@ -452,9 +453,9 @@ render();
   // Night prayer: add Fajr in congregation as a full-credit alternative.
   worshipOptions.z6=[
     ['full','صليت قيام الليل',1],
-    ['witr25','صليت الوتر',0.25],
+    ['fajrjam','صليت الفجر في جماعة',1],
     ['isha','صليت العشاء في جماعة',0.5],
-    ['fajrjam','صليت الفجر في جماعة',1]
+    ['witr25','صليت الوتر',0.25]
   ];
   const previousWorshipScore=worshipScore;
   worshipScore=function(t,c,y=year,m=month,d=selectedDay){
@@ -591,7 +592,9 @@ taskRow=function(t){if(t.id!=='z12')return interactionRow39(t);const none=intera
 const modeSwitch15=document.getElementById('modeSwitch16');
 const render15=render;render=function(){if(page==='settings')page='dashboard';render15();modeSwitch15.hidden=page!=='dashboard';modeSwitch15.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.zaad.mode)));if(page==='dashboard'){document.getElementById('view').insertAdjacentHTML('beforeend',`<div class="card zaad-footer"><div class="toolbar"><button class="btn" onclick="backupZaad()">نسخة احتياطية</button><button class="btn" onclick="document.getElementById('restoreZaad').click()">استرجاع نسخة</button><input type="file" hidden id="restoreZaad" accept=".json" onchange="restoreZaad(this.files[0])"><a class="btn primary" href="${feedback}" target="_blank" rel="noopener">شاركنا رأيك</a></div></div>`);}};
 
-if(!state.zaad.v17Credits){for(const t of state.tasks){if(t.id==='s4a')t.credits=3;if(t.id==='s4b')t.credits=4;}state.zaad.v17Credits=true;save();}
+if(!state.zaad.v18Credits){for(const t of state.tasks){const weights={s4a:3,s4b:4,s4c:3,wkSalat:3};if(Object.hasOwn(weights,t.id))t.credits=weights[t.id];}state.zaad.v18Credits=true;save();}
+const periodBefore18=taskPeriodPct;
+taskPeriodPct=function(t,s,e){if(t.id!=='z12')return periodBefore18(t,s,e);let start=new Date(Math.max(+s,+new Date(state.trackingStart+'T00:00:00')));return rawTaskPeriodPct(t,start,e);};
 document.getElementById('addBtn').onclick=null;document.getElementById('saveAdd').onclick=null;document.getElementById('modal').classList.remove('show');render();
 
 </script>
