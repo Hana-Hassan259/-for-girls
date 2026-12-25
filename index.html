@@ -64,6 +64,21 @@ body.boys{--bg:#eaf4ff;--ink:#173c75;--muted:#526d91;--line:#c5dcfa;--pink:#2563
 .zaad-learn-tip{padding:10px 12px;border-radius:10px;background:var(--pink2);margin-top:10px}
 .zaad-learn-tag{font-size:12px;color:var(--muted);font-weight:400}
 @media(max-width:850px){.zaad-learn-item summary{padding:14px}.zaad-learn-intro{padding:15px}}
+
+/* ZAAD V20: unified RTL educational pages and mode-aware palette */
+#nav button[data-page="heart"],#nav button[data-page="guard"]{display:flex!important;visibility:visible!important;direction:rtl;text-align:right;white-space:nowrap}
+#view .zaad-learn-intro,#view .zaad-learn-list,#view .zaad-learn-item,#view .zaad-learn-body{direction:rtl;text-align:right}
+#view .zaad-learn-intro{background:var(--pink2);border:1px solid var(--line);color:var(--ink);padding:18px 20px}
+#view .zaad-learn-intro.guard{background:var(--pink2);border-color:var(--line);color:var(--ink)}
+#view .zaad-learn-intro h2{color:var(--plum)}
+#view .zaad-learn-item{background:var(--panel);border-color:var(--line)}
+#view .zaad-learn-item summary{direction:rtl;text-align:right;justify-content:space-between;flex-direction:row-reverse;color:var(--plum)}
+#view .zaad-learn-item summary span{direction:rtl;text-align:right}
+#view .zaad-learn-quote,#view .zaad-learn-item.guard .zaad-learn-quote{background:var(--pink2);color:var(--ink);direction:rtl;text-align:right}
+#view .zaad-learn-tip{background:var(--pink2);color:var(--ink);direction:rtl;text-align:right}
+#view .zaad-learn-ref{text-align:right;direction:rtl}
+#view .zaad-learn-tag{color:var(--muted)}
+@media(max-width:850px){#view .zaad-learn-intro{padding:14px}#view .zaad-learn-item summary{padding:13px;min-height:48px}#nav button[data-page="heart"],#nav button[data-page="guard"]{flex:0 0 auto}}
 </style>
 <link rel="icon" type="image/png" href="./icon-192-zaad.png"><link rel="apple-touch-icon" href="./icon-192-zaad.png"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#fff8fb">
 </head>
@@ -639,7 +654,7 @@ function zaadLessonPage19(which){
 }
 const zaadRenderBeforeLessons19=render;
 render=function(){
- if(page!=='heart'&&page!=='guard'){zaadRenderBeforeLessons19();return;}
+ if(page!=='heart'&&page!=='guard'){zaadRenderBeforeLessons19();document.querySelector('#nav button[data-page="heart"]').textContent='🌿 زادُ القلوب';document.querySelector('#nav button[data-page="guard"]').textContent='🛡 حِصنُ القلب';return;}
  document.documentElement.lang='ar';document.documentElement.dir='rtl';
  document.body.classList.toggle('boys',state.zaad.mode==='boys');
  document.getElementById('pageTitle').textContent=page==='heart'?'زادُ القلوب':'حِصنُ القلب';
@@ -648,6 +663,8 @@ render=function(){
  document.getElementById('addBtn').style.display='none';
  document.getElementById('themeBtn').style.display='none';
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.querySelector('#nav button[data-page="heart"]').textContent='🌿 زادُ القلوب';
+ document.querySelector('#nav button[data-page="guard"]').textContent='🛡 حِصنُ القلب';
  document.getElementById('view').innerHTML=zaadLessonPage19(page);
 };
 document.getElementById('nav').addEventListener('click',function(e){
