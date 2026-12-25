@@ -47,7 +47,24 @@ body.boys{--bg:#f2f7fc;--panel:#fff;--ink:#263d55;--muted:#61788e;--line:#d7e5f1
 body.boys{--bg:#eaf4ff;--ink:#173c75;--muted:#526d91;--line:#c5dcfa;--pink:#2563eb;--pink2:#dbeafe;--plum:#2563eb}body.boys .dot.missed{background:#e88db5}.mode-switch{display:inline-flex;gap:6px;align-items:center}.mode-switch button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 8px;min-width:44px;min-height:44px;font-size:23px}.mode-switch button[aria-pressed=true]{border:2px solid var(--plum);background:var(--pink2)}.mode-switch svg{width:32px;height:36px;vertical-align:middle}.title-row{flex-wrap:wrap}.zaad-footer{margin-top:16px}.zaad-footer .toolbar{margin:0}
 
 #modeSwitch16{display:inline-flex;flex-shrink:0;gap:6px}#modeSwitch16[hidden]{display:none!important}#modeSwitch16 button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;gap:2px;font-size:11px;color:var(--ink)}#modeSwitch16 .mode-emoji{font-size:29px;line-height:36px}
-#modeSwitch16 button{font-size:13px;min-width:105px;padding:9px 12px;color:white;border:0;border-radius:9px}#modeSwitch16 button[data-mode="boys"]{background:#2563eb}#modeSwitch16 button[data-mode="girls"]{background:#a65c82}#modeSwitch16 button[aria-pressed="true"]{display:none!important}.rating.quarter{background:#f8d5b9;color:#493b45}.dot.quarter{background:#e7a16d}</style>
+#modeSwitch16 button{font-size:13px;min-width:105px;padding:9px 12px;color:white;border:0;border-radius:9px}#modeSwitch16 button[data-mode="boys"]{background:#2563eb}#modeSwitch16 button[data-mode="girls"]{background:#a65c82}#modeSwitch16 button[aria-pressed="true"]{display:none!important}.rating.quarter{background:#f8d5b9;color:#493b45}.dot.quarter{background:#e7a16d}
+/* ZAAD V19: educational reading pages only */
+.zaad-learn-intro{padding:20px;border-radius:18px;margin-bottom:15px;background:#edf5ee;border:1px solid #dce9de;color:#365b43}
+.zaad-learn-intro.guard{background:#faf2e8;border-color:#efdfca;color:#8b633e}
+.zaad-learn-list{display:grid;gap:10px}
+.zaad-learn-item{border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden}
+.zaad-learn-item summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.zaad-learn-item summary::-webkit-details-marker{display:none}
+.zaad-learn-item summary:before{content:'+';font-size:23px;color:var(--plum);line-height:1}
+.zaad-learn-item[open] summary:before{content:'−'}
+.zaad-learn-body{padding:4px 16px 17px;line-height:1.95;border-top:1px solid var(--line)}
+.zaad-learn-quote{padding:12px 14px;border-radius:10px;background:#f0f6f1;color:#345c43;font-weight:650;margin:12px 0 4px}
+.zaad-learn-item.guard .zaad-learn-quote{background:#fbf4eb;color:#805b37}
+.zaad-learn-ref{font-size:12px;color:var(--muted);margin:0 0 10px}
+.zaad-learn-tip{padding:10px 12px;border-radius:10px;background:var(--pink2);margin-top:10px}
+.zaad-learn-tag{font-size:12px;color:var(--muted);font-weight:400}
+@media(max-width:850px){.zaad-learn-item summary{padding:14px}.zaad-learn-intro{padding:15px}}
+</style>
 <link rel="icon" type="image/png" href="./icon-192-zaad.png"><link rel="apple-touch-icon" href="./icon-192-zaad.png"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#fff8fb">
 </head>
 <body>
@@ -58,6 +75,8 @@ body.boys{--bg:#eaf4ff;--ink:#173c75;--muted:#526d91;--line:#c5dcfa;--pink:#2563
   <button class="active" data-page="dashboard">🏡 لوحة التحكم</button>
   <button data-page="zaka">🌷 الطاعات</button>
   <button data-page="step">🤍 المجاهدة</button>
+  <button data-page="heart">🌿 زادُ القلوب</button>
+  <button data-page="guard">🛡 حِصنُ القلب</button>
   <button data-page="gpa">📊 GPA الطاعات</button>
   <button data-page="avoidgpa">📊 GPA المجاهدة</button>
  </nav>
@@ -599,4 +618,42 @@ document.getElementById('addBtn').onclick=null;document.getElementById('saveAdd'
 
 </script>
 
+
+<script>
+// ZAAD V19 educational pages: no changes to ratings, Credits or local data.
+const zaadLessonsW19=[["الصلاة على وقتها", "﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾", "النساء: 103", "ابدأ بالمحافظة على الصلاة في وقتها، فهي من أعظم ما يعين على الاستقامة."], ["أذكار ما بعد الوضوء", "«أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله»", "صحيح مسلم: 234", "يقال بعد إسباغ الوضوء، وقد ورد في فضله فتح أبواب الجنة الثمانية."], ["أذكار ما بعد الصلاة", "«سبحان الله» 33 مرة، و«الحمد لله» 33 مرة، و«الله أكبر» 33 مرة، ثم تمام المائة بالتهليل الوارد.", "صحيح مسلم: 597", "ذكر يسير بعد الصلاة، ومعناه أن يبقى القلب متعلقًا بالله."], ["الدعاء والافتقار إلى الله", "﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾", "غافر: 60", "ادعُ الله في كل حال، واسأله الخير بقلب حاضر."], ["أذكار الصباح", "«اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور»", "سنن أبي داود: 5068", "ابدأ يومك بالتوكل على الله، واجعل للأذكار وقتًا ثابتًا."], ["أذكار المساء", "«اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير»", "سنن أبي داود: 5068", "اختم يومك بذكر الله والاستعانة به."], ["قراءة القرآن", "﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾", "الإسراء: 9", "اقرأ وردًا تستطيع المواظبة عليه، وحاول فهم معانيه."], ["قيام الليل", "﴿كَانُوا قَلِيلًا مِنَ اللَّيْلِ مَا يَهْجَعُونَ﴾", "الذاريات: 17", "ابدأ بركعتين خفيفتين، ولا تجعل فوات ليلة سببًا لترك المحاولة."], ["أذكار النوم", "«باسمك اللهم أموت وأحيا»", "صحيح البخاري: 6324", "اجعل آخر لحظات يومك ذكرًا لله."], ["صلاة السنن والرواتب", "«ما من عبد مسلم يصلي لله كل يوم ثنتي عشرة ركعة تطوعًا غير فريضة إلا بنى الله له بيتًا في الجنة»", "صحيح مسلم: 728", "السنن الرواتب فرصة لمزيد من القرب من الله."], ["بر الوالدين", "﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾", "الإسراء: 23", "البر يشمل الكلام الطيب والخدمة والدعاء، مع مراعاة الحقوق والقدرة."], ["الاستغفار 100 مرة", "«إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة»", "صحيح البخاري: 6307", "استغفر بصدق، واجعل الاستغفار سببًا للإصلاح لا مجرد عدّ."], ["الباقيات الصالحات", "«أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر»", "صحيح مسلم: 2137", "ردّد هذه الكلمات في أوقات فراغك بقلب حاضر."], ["الصلاة على النبي ﷺ 100 مرة", "«من صلى عليَّ واحدة صلى الله عليه بها عشرًا»", "صحيح مسلم: 408", "اجعل لك وردًا يوميًا من الصلاة على النبي ﷺ."], ["قراءة سورة الكهف (أسبوعيًا)", "﴿الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ﴾", "الكهف: 1", "اقرأ سورة الكهف بتدبر، وخصص لها وقتًا يوم الجمعة."], ["الصلاة على النبي ﷺ (الورد الأسبوعي)", "«إن من أفضل أيامكم يوم الجمعة فأكثروا عليَّ من الصلاة فيه»", "سنن أبي داود: 1047", "ورد الجمعة 100 مرة إضافية إلى الورد اليومي 100 مرة."], ["حضور أو سماع درس ديني", "«من يرد الله به خيرًا يفقهه في الدين»", "صحيح البخاري: 71؛ صحيح مسلم: 1037", "اختر علمًا موثوقًا، وتعلم شيئًا واحدًا ثم حاول العمل به."]];
+const zaadLessonsS19=[["مجاهدة الكذب", "الكذب تعمد الإخبار بخلاف الحقيقة.", "«إن الصدق يهدي إلى البر»", "صحيح البخاري: 6094؛ صحيح مسلم: 2607", "تحرَّ الصدق، وإن أخطأت فصحح كلامك."], ["مجاهدة السب", "السب إيذاء الناس بالألفاظ الجارحة.", "«سباب المسلم فسوق»", "صحيح البخاري: 48؛ صحيح مسلم: 64", "توقف قليلًا عند الغضب واختر كلمة طيبة."], ["مجاهدة الغيبة", "الغيبة ذكرك شخصًا في غيابه بما يكره، ولو كان الكلام صحيحًا.", "﴿وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا﴾", "الحجرات: 12", "لا تشارك في الغيبة، وحوّل الحديث بلطف."], ["مجاهدة الرياء", "الرياء أن يُقصد بالعبادة نظر الناس ومدحهم بدل الإخلاص لله.", "﴿فَلْيَعْمَلْ عَمَلًا صَالِحًا وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِ أَحَدًا﴾", "الكهف: 110", "جدّد نيتك، ولا تترك العمل الصالح لمجرد الخوف من الرياء."], ["مجاهدة الكبر", "الكبر رد الحق واحتقار الناس.", "«الكبر بطر الحق وغمط الناس»", "صحيح مسلم: 91", "اقبل النصيحة واعترف بالخطأ عند اتضاحه."], ["مجاهدة العجب", "العجب اغترار الإنسان بنفسه أو بعمله ونسيانه فضل الله.", "﴿فَلَا تُزَكُّوا أَنْفُسَكُمْ هُوَ أَعْلَمُ بِمَنِ اتَّقَىٰ﴾", "النجم: 32", "اشكر الله على توفيقه وتذكر أن الفضل منه."], ["مجاهدة إطلاق البصر", "تعمد النظر إلى ما لا يجوز النظر إليه.", "﴿قُلْ لِلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ﴾", "النور: 30؛ وللنساء النور: 31", "اصرف بصرك عن المحرم وابتعد عن مصادر الفتنة."], ["مجاهدة سماع الغيبة", "الاستماع للغيبة مع الرضا بها أو المشاركة فيها.", "﴿وَإِذَا سَمِعُوا اللَّغْوَ أَعْرَضُوا عَنْهُ﴾", "القصص: 55", "انصح بلطف، أو غيّر الموضوع، أو ابتعد إن استطعت."], ["مجاهدة سماع الموسيقى", "مسألة المعازف فيها أقوال وتفصيلات فقهية، ومن أهل العلم من يمنعها استنادًا إلى النصوص.", "«ليكونن من أمتي أقوام يستحلون الحر والحرير والخمر والمعازف»", "صحيح البخاري: 5590", "من اختار تركها فليستبدلها بما ينفعه، مع احترام الخلاف الفقهي المعتبر."], ["الالتزام بضوابط الاختلاط", "آداب التعامل بين الرجال والنساء بما يصون الحياء والحدود الشرعية؛ وليس كل تعامل بينهما محرمًا.", "﴿فَلَا تَخْضَعْنَ بِالْقَوْلِ فَيَطْمَعَ الَّذِي فِي قَلْبِهِ مَرَضٌ﴾", "الأحزاب: 32، والخطاب لنساء النبي ﷺ", "غض البصر، واجتناب الخلوة المحرمة، والالتزام بالاحترام والجدية في الحديث."]];
+function zaadSafe19(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function zaadLessonPage19(which){
+ const heart=which==='heart',data=heart?zaadLessonsW19:zaadLessonsS19;
+ const title=heart?'زادُ القلوب':'حِصنُ القلب';
+ const desc=heart?'فضائل الطاعات والأذكار، بالترتيب الموجود في التطبيق.':'التعريف بالمجاهدة والتحذير من المعاصي بلطف، بالترتيب الموجود في التطبيق.';
+ const quote=heart?'﴿فَاسْتَبِقُوا الْخَيْرَاتِ﴾':'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ﴾';
+ const source=heart?'البقرة: 148':'البقرة: 222';
+ const cards=data.map((x,i)=>{
+ const [name,detail,verse,ref,tip]=heart?[x[0],'',x[1],x[2],x[3]]:x;
+ return `<details class="zaad-learn-item ${heart?'':'guard'}" ${i===0?'open':''}><summary><span>${zaadSafe19(name)} <span class="zaad-learn-tag">${i+1}</span></span></summary><div class="zaad-learn-body">${detail?`<p>${zaadSafe19(detail)}</p>`:''}<div class="zaad-learn-quote">${zaadSafe19(verse)}</div><p class="zaad-learn-ref">${zaadSafe19(ref)}</p><div class="zaad-learn-tip">${heart?'خطوة عملية':'كيف أجاهد نفسي؟'}: ${zaadSafe19(tip)}</div></div></details>`;
+ }).join('');
+ const end=heart?'كل طاعة صغيرة تُداوم عليها باب خير، ولا تجعل التعثر سببًا لترك العمل.':'إذا أخطأت، فبادر بالتوبة والاستغفار وإصلاح ما استطعت، ولا تيأس من رحمة الله.';
+ return `<div class="zaad-learn-intro ${heart?'':'guard'}"><h2 style="margin:0 0 8px">${title}</h2><p>${desc}</p><strong>${quote}</strong><div class="zaad-learn-ref">${source}</div></div><div class="zaad-learn-list">${cards}</div><div class="card" style="margin-top:16px;line-height:1.9">${end}<p class="muted">المحتوى للتذكير والتعلم، ولا يضيف تقييمات أو Credits.</p></div>`;
+}
+const zaadRenderBeforeLessons19=render;
+render=function(){
+ if(page!=='heart'&&page!=='guard'){zaadRenderBeforeLessons19();return;}
+ document.documentElement.lang='ar';document.documentElement.dir='rtl';
+ document.body.classList.toggle('boys',state.zaad.mode==='boys');
+ document.getElementById('pageTitle').textContent=page==='heart'?'زادُ القلوب':'حِصنُ القلب';
+ document.getElementById('pageSub').textContent=page==='heart'?'في فضائل الطاعات والأذكار':'في معرفة المعاصي وسبل اجتنابها';
+ document.getElementById('modeSwitch16').hidden=true;
+ document.getElementById('addBtn').style.display='none';
+ document.getElementById('themeBtn').style.display='none';
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.getElementById('view').innerHTML=zaadLessonPage19(page);
+};
+document.getElementById('nav').addEventListener('click',function(e){
+ const b=e.target.closest('button[data-page]');
+ if(!b||!['heart','guard'].includes(b.dataset.page))return;
+ e.stopImmediatePropagation();page=b.dataset.page;render();
+},true);
+</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(console.error)}</script></body></html>
