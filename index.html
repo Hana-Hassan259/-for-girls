@@ -697,11 +697,16 @@ render=function(){
  document.querySelector('#nav button[data-page="heart"]').textContent='🌿 زادُ القلوب';
  document.querySelector('#nav button[data-page="guard"]').textContent='🛡 حِصنُ القلب';
  document.getElementById('view').innerHTML=zaadLessonPage19(page);
+ // Force the newly selected reading page to be laid out immediately.
+ void document.getElementById('view').offsetHeight;
+ document.getElementById('view').style.visibility='visible';
 };
 document.getElementById('nav').addEventListener('click',function(e){
  const b=e.target.closest('button[data-page]');
  if(!b||!['heart','guard'].includes(b.dataset.page))return;
- e.stopImmediatePropagation();page=b.dataset.page;render();
+ e.preventDefault();e.stopImmediatePropagation();
+ if(page!==b.dataset.page){page=b.dataset.page;render();}
+ requestAnimationFrame(()=>{const v=document.getElementById('view');v.style.visibility='visible';void v.offsetHeight;});
 },true);
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(console.error)}</script><style>
