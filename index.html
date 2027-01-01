@@ -217,6 +217,11 @@ function chooseDate(v){if(!v||v<'2026-12-01')return;let d=new Date(v+'T00:00:00'
 function moveDay(n){let d=new Date(selectedDate);d.setDate(d.getDate()+n);chooseDate(iso(d))}
 function dateBar(){return `<div class="card toolbar"><button class="btn" style="visibility:${iso(selectedDate)<='2026-12-01'?'hidden':'visible'}" onclick="moveDay(-1)">السابق</button><input type="date" value="${iso(selectedDate)}" min="2026-12-01" max="${iso(new Date())}" onchange="chooseDate(this.value)"><button class="btn" onclick="moveDay(1)" ${iso(selectedDate)>=iso(new Date())?'disabled':''}>التالي</button><button class="btn soft" onclick="chooseDate(iso(new Date()))">اليوم</button><strong>${selectedDate.toLocaleDateString('ar-EG',{weekday:'long'})}</strong></div>`}
 for(const t of state.tasks)if(t.id==='s1'&&t.children)t.children.forEach((c,i)=>c.name=sunnahNames[i]);
+function isFridayDate(y,m,d){return new Date(y,m,d).getDay()===5;}
+function fridayChoice(y=year,m=month,d=selectedDay){return state.checks['friday_prayer_'+y+'_'+m+'_'+d]==='jumuah'?'jumuah':'dhuhr';}
+function sunnahEligible(t,c,y,m,d){return !(t.id==='s1'&&isFridayDate(y,m,d)&&fridayChoice(y,m,d)==='jumuah'&&['pair2','pair3','pair4'].includes(c.id));}
+function fridaySelector(){if(!isFridayDate(year,month,selectedDay))return '';const choice=fridayChoice();return `<div class="worship-unit" style="margin:8px 0 14px"><strong>صلاة الجمعة أو الظهر</strong><div class="rating-options"><label class="prayer-check"><input type="radio" name="fridayPrayer" ${choice==='jumuah'?'checked':''} onchange="setFridayChoice('jumuah')"> صليت الجمعة</label><label class="prayer-check"><input type="radio" name="fridayPrayer" ${choice==='dhuhr'?'checked':''} onchange="setFridayChoice('dhuhr')"> صليت الظهر</label></div><small>عند اختيار الجمعة تُستثنى ركعتا الظهر القبلية الأولى والثانية والبعدية من التقييم.</small></div>`;}
+function setFridayChoice(v){if(!isFridayDate(year,month,selectedDay)||!['jumuah','dhuhr'].includes(v))return;state.checks['friday_prayer_'+year+'_'+month+'_'+selectedDay]=v;save();render();}
 function childDone(t,child,y=year,m=month,d=selectedDay){return !!state.checks[key(t.id+'_'+child.id,y,m,d)]}
 function monthlyChildDone(t,child,y=year,m=month){return !!state.checks[`month_${t.id}_${child.id}_${y}_${m}`]}
 function isDone(t,y=year,m=month,d=selectedDay){return !excused(t,y,m,d)&&dailyScore(t,y,m,d)===1;}
@@ -263,7 +268,7 @@ function worshipButtons(t,c){const raw=worshipValue(t,c),v=t.id==='z1'&&raw==='n
 function worshipRow(t){return `<div class="task struggle"><div class="taskname">${esc(t.name)}<small>${t.credits} Credits · اختاري تقييمًا واحدًا لكل عبادة</small>${t.children?`<div class="worship-grid">${t.children.map(c=>`<div class="worship-unit"><strong>${esc(c.name)}</strong>${worshipButtons(t,c)}</div>`).join('')}</div>`:worshipButtons(t,null)}<small>تقييم اليوم: ${Math.round(dailyScore(t)*100)}%</small></div></div>`;}
 
 function dailyScore(t,y=year,m=month,d=selectedDay){
- if(t.children){let cs=t.children.filter(c=>!unitExcused(t,c,y,m,d));return cs.length?cs.reduce((a,c)=>a+(worshipOptions[t.id]?worshipScore(t,c,y,m,d):Number(childDone(t,c,y,m,d))),0)/cs.length:0;}if(worshipOptions[t.id])return worshipScore(t,null,y,m,d);
+ if(t.children){let cs=t.children.filter(c=>!unitExcused(t,c,y,m,d)&&sunnahEligible(t,c,y,m,d));return cs.length?cs.reduce((a,c)=>a+(worshipOptions[t.id]?worshipScore(t,c,y,m,d):Number(childDone(t,c,y,m,d))),0)/cs.length:0;}if(worshipOptions[t.id])return worshipScore(t,null,y,m,d);
  if(t.id==='z3')return duaOptions.find(x=>x[0]===duaValue(y,m,d))?.[2]||0;
  if(t.kind==='avoid'&&!t.children)return ratingOptions.find(x=>x[0]===ratingValue(t,y,m,d))?.[2]||0;
  if(t.children)return t.children.filter(c=>childDone(t,c,y,m,d)).length/t.children.length;
@@ -334,7 +339,7 @@ function taskPeriodPct(t,start,end){if(start>new Date()||end<new Date(state.trac
  let done=0,total=0;
  for(let d=new Date(start);d<=end&&iso(d)<=iso(new Date());d.setDate(d.getDate()+1)){
   if(excused(t,d.getFullYear(),d.getMonth(),d.getDate()))continue;
-  if(t.children){for(const c of t.children){if(unitExcused(t,c,d.getFullYear(),d.getMonth(),d.getDate()))continue;total++;done+=worshipOptions[t.id]?worshipScore(t,c,d.getFullYear(),d.getMonth(),d.getDate()):(childDone(t,c,d.getFullYear(),d.getMonth(),d.getDate())?1:0);}}
+  if(t.children){for(const c of t.children){if(unitExcused(t,c,d.getFullYear(),d.getMonth(),d.getDate())||!sunnahEligible(t,c,d.getFullYear(),d.getMonth(),d.getDate()))continue;total++;done+=worshipOptions[t.id]?worshipScore(t,c,d.getFullYear(),d.getMonth(),d.getDate()):(childDone(t,c,d.getFullYear(),d.getMonth(),d.getDate())?1:0);}}
   else {total++;done+=dailyScore(t,d.getFullYear(),d.getMonth(),d.getDate());}
  }
  return total?done/total*100:null;
@@ -737,6 +742,20 @@ function certMove(delta){if(gpaPeriod==='month'){let d=new Date(year,month+delta
 const nav=document.getElementById('nav');let b=document.createElement('button');b.type='button';b.dataset.page='certificates';b.textContent='🏅 إنجازاتي';nav.appendChild(b);
 let previousRender=render;render=function(){if(page==='certificates'){document.getElementById('pageTitle').textContent='إنجازاتي';document.getElementById('pageSub').textContent='شهادات تقدير تشجيعية للمثابرة';document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('addBtn').style.display='none';if(document.getElementById('themeBtn'))document.getElementById('themeBtn').style.display='none';if(document.getElementById('modeSwitch16'))document.getElementById('modeSwitch16').hidden=true;certPage();return}previousRender()};
 nav.addEventListener('click',function(e){let x=e.target.closest('[data-page="certificates"]');if(x){page='certificates';render()}});
+})();
+</script>
+<script>
+(function(){
+ const previous=taskRow;
+ taskRow=function(t){
+  if(t.id!=='s1')return previous(t);
+  const original=previous(t);
+  if(!isFridayDate(year,month,selectedDay))return original;
+  const eligible=t.children.filter(c=>sunnahEligible(t,c,year,month,selectedDay));
+  // Replace the sunnah task HTML only, preserving the six individual two-rakat choices.
+  const details=eligible.map(c=>`<label class="prayer-check"><input type="checkbox" ${childDone(t,c)?'checked':''} onchange="markChildById('s1','${c.id}',${selectedDay})">${esc(c.name)}</label>`).join('');
+  return `<div class="task"><div class="taskname">${esc(t.name)}<small>${t.credits} Credits</small>${fridaySelector()}<div class="prayer-checks">${details}</div><small>تقييم اليوم: ${Math.round(dailyScore(t)*100)}%</small></div></div>`;
+ };
 })();
 </script>
 </body></html>
